@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { socket } from './services/socket.ts';
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, onBeforeUnmount } from 'vue';
 
 
 const response = ref<string>('');
@@ -27,6 +27,11 @@ onMounted(() => {
 
   })
 });
+
+onBeforeUnmount(() => {
+  socket.off('chat message');
+});
+
 </script>
 
 <template>
